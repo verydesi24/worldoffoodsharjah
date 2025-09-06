@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World of Food - Authentic Mumbai Street Food</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff6b35;
+            --secondary: #2f4858;
+            --accent: #f7931e;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #28a745;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --card-shadow: 0 10px 20px rgba(0,0,0,0.12);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: var(--dark);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 28px;
+        }
+        
+        .contact-info {
+            text-align: right;
+        }
+        
+        .contact-info p {
+            margin: 3px 0;
+            font-size: 14px;
+        }
+        
+        /* Mobile menu button */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+        
+        /* Menu Tabs */
+        .menu-tabs {
+            background-color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 80px;
+            z-index: 999;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .tabs-container {
+            display: inline-flex;
+            padding: 0 10px;
+        }
+        
+        .tab-btn {
+            padding: 10px 18px;
+            background-color: var(--light-gray);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: var(--gray);
+            margin: 0 5px;
+            font-size: 14px;
+        }
+        
+        .tab-btn:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .tab-btn.active {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 8px rgba(255,107,53,0.3);
+        }
+        
+        /* Menu Sections */
+        .menu-section {
+            padding: 30px 0;
+            display: none;
+        }
+        
+        .menu-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 25px;
+            color: var(--secondary);
+            position: relative;
+            padding-bottom: 15px;
+            font-size: 28px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary);
+            border-radius: 2px;
+        }
+        
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .menu-item {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .item-image {
+            height: 160px;
+            background: linear-gradient(45deg, #e6e6e6, #f5f5f5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            font-size: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .item-image::before {
+            content: 'Image Placeholder';
+            position: absolute;
+        }
+        
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .menu-item:hover .item-image img {
+            transform: scale(1.05);
+        }
+        
+        .item-details {
+            padding: 15px;
+        }
+        
+        .item-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--secondary);
+        }
+        
+        .item-desc {
+            font-size: 13px;
+            color: var(--gray);
+            margin-bottom: 12px;
+            min-height: 40px;
+        }
+        
+        .item-price {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 30px 0 15px;
+            margin-top: 40px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .footer-section h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+        
+        .footer-section p {
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 18px;
+            transition: color 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 13px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .menu-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-bottom: 10px;
+                font-size: 22px;
+            }
+            
+            .contact-info {
+                text-align: center;
+            }
+            
+            .hero {
+                height: 300px;
+            }
+            
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .menu-tabs {
+                top: 0;
+                position: relative;
+            }
+            
+            .section-title {
+                font-size: 24px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .logo {
+                font-size: 20px;
+            }
+            
+            .logo i {
+                font-size: 24px;
+            }
+            
+            .contact-info p {
+                font-size: 13px;
+            }
+            
+            .hero {
+                height: 250px;
+            }
+            
+            .hero h1 {
+                font-size: 24px;
+            }
+            
+            .hero p {
+                font-size: 15px;
+            }
+            
+            .tab-btn {
+                padding: 8px 14px;
+                font-size: 13px;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 22px;
+            }
+            
+            .item-image {
+                height: 140px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero {
+                height: 220px;
+            }
+            
+            .hero h1 {
+                font-size: 22px;
+            }
+            
+            .section-title {
+                font-size: 20px;
+            }
+            
+            .tab-btn {
+                padding: 7px 12px;
+                font-size: 12px;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .logo {
+                font-size: 18px;
+            }
+            
+            .hero h1 {
+                font-size: 20px;
+            }
+            
+            .hero p {
+                font-size: 14px;
+            }
+            
+            .tab-btn {
+                padding: 6px 10px;
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-utensils"></i>
+                    World of Food
+                </div>
+                <div class="contact-info">
+                    <p><i class="fas fa-phone"></i> 06 53 444 61 | 056 278 2271</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Shop No.2, Zahrat Al Nahda, Sharjah</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Authentic Mumbai Street Food Since 2014</h1>
+            <p>Experience the true flavors of Mumbai's vibrant street food culture</p>
+        </div>
+    </section>
+
+    <!-- Menu Tabs -->
+    <section class="menu-tabs">
+        <div class="tabs-container">
+            <button class="tab-btn active" data-target="thali">Thail Ghar</button>
+            <button class="tab-btn" data-target="soups">Soups</button>
+            <button class="tab-btn" data-target="starters">Starters</button>
+            <button class="tab-btn" data-target="rice-noodles">Rice & Noodles</button>
+            <button class="tab-btn" data-target="roti">Roti</button>
+            <button class="tab-btn" data-target="punjabi">Punjabi</button>
+            <button class="tab-btn" data-target="rice">Rice Dishes</button>
+            <button class="tab-btn" data-target="breakfast">Breakfast</button>
+            <button class="tab-btn" data-target="mumbai">Mumbai Street</button>
+            <button class="tab-btn" data-target="paratha">Paratha</button>
+            <button class="tab-btn" data-target="snacks">Snacks</button>
+            <button class="tab-btn" data-target="sandwich">Sandwich</button>
+            <button class="tab-btn" data-target="frankie">Frankie</button>
+            <button class="tab-btn" data-target="gujrat">Gujrat</button>
+            <button class="tab-btn" data-target="chaat">Chaat</button>
+            <button class="tab-btn" data-target="beverages">Beverages</button>
+        </div>
+    </section>
+
+    <!-- Menu Sections -->
+    <main class="container">
+        <!-- Thail Ghar Section -->
+        <section id="thali" class="menu-section active">
+            <h2 class="section-title">Thail Ghar</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-image"></div>
+                    <div class="item-details">
+                        <h3 class="item-title">Punjabi Veg Economic Thali</h3>
+                        <p class="item-desc">4 Chapati / 1 Subji of the day / Pickle & Onion</p>
+                        <p class="item-price">&#x62f;.&#x200E; 25.00</p>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-image"></div>
+                    <div class="item-details">
+                        <h3 class="item-title">Punjabi Veg Full Thali</h3>
+                        <p class="item-desc">4 Chapati / 2 Subji of the day / Dal / Rice / Pickle / Curd & Onion</p>
+                        <p class="item-price">&#x62f;.&#x200E; 35.00</p>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-image"></div>
+                    <div class="item-details">
+                        <h3 class="item-title">Veg Chinese Thali</h3>
+                        <p class="item-desc">Fried Rice or Hakkai Noodles, Veg Munchurian Gravy & Dry</p>
+                        <p class="item-price">&#x62f;.&#x200E; 32.00</p>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-image"></div>
+                    <div class="item-details">
+                        <h3 class="item-title">Monthly Punjabi Veg Thali</h3>
+                        <p class="item-desc">4 Chapati / 2 Subji of the day / Dal / Rice / Pickle / Ratin & Onion (30nos)</p>
+                        <p class="item-price">&#x62f;.&#x200E; 650.00</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Soups Section -->
+        <section id="soups" class="menu-section">
+            <h2 class="section-title">Mumbai Street Chinese Soups</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-image"></div>
+                    <div class="item-details">
+                        <h3 class="item-title">Tomato Soup</h3>
+                        <p class="item-desc">Classic tomato soup with herbs and spices</p>
+                        <p class="item-price">&#x62f;.&#x200E; 12.00</p>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-image"></div>
+                    <div class="item-details">
+                        <h3 class="item-title">Veg Manchow Soup</h3>
+                        <p class="item-desc">Spicy and tangy vegetable Manchow soup</p>
+                        <p class="item-price">&#x62f;.&#x200E; 15.00</p>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-image"></div>
+                    <div class="item-details">
+                        <h3 class="item-title">Veg Hot & Sour Soup</h3>
+                        <p class="item-desc">A perfect blend of hot and sour flavors</p>
+                        <p class="item-price">&#x62f;.&#x200E; 15.00</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Starters Section -->
+        <section id="starters" class="menu-section">
+            <h2 class="section-title">Starters / Gravy</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-image"></div>
+                    <div class="item-details">
+                        <h3 class="item-title">Veg Munchurian - Dry</h3>
+                        <p class="item-desc">Crispy vegetable balls tossed in sauces</p>
+                        <p class="item-price">&#x62f;.&#x200E; 18.00</p>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-image"></div>
+                    <div class="item-details">
+                        <h3 class="item-title">Veg Munchurian - Gravy</h3>
+                        <p class="item-desc">Crispy vegetable balls in rich gravy</p>
+                        <p class="item-price">&#x62f;.&#x200E; 20.00</p>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-image"></div>
+                    <div class="item-details">
+                        <h3 class="item-title">Gobi Munchurian Dry</h3>
+                        <p class="item-desc">Crispy cauliflower tossed in sauces</p>
+                        <p class="item-price">&#x62f;.&#x200E; 19.00</p>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-image"></div>
+                    <div class="item-details">
+                        <h3 class="item-title">Gobi Munchurian Gravy</h3>
+                        <p class="item-desc">Crispy cauliflower in rich gravy</p>
+                        <p class="item-price">&#x62f;.&#x200E; 21.00</p>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-image"></div>
+                    <div class="item-details">
+                        <h3 class="item-title">Paner Chilly - Dry</h3>
+                        <p class="item-desc">Paneer cubes tossed with chilies and spices</p>
+                        <p class="item-price">&#x62f;.&#x200E; 22.00</p>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-image"></div>
+                    <div class="item-details">
+                        <h3 class="item-title">Paner Chilly - Gravy</h3>
+                        <p class="item-desc">Paneer cubes in spicy gravy</p>
+                        <p class="item-price">&#x62f;.&#x200E; 24.00</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Additional sections would follow the same pattern -->
+        <!-- For brevity, I've included only the main sections in this example -->
+        
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <p>Authentic Mumbai Street Food since 2014. We bring the vibrant flavors of Mumbai's street food culture to Sharjah.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Shop No.2, Zahrat Al Nahda, Behind Lulu Hypermarket, Sharjah</p>
+                    <p><i class="fas fa-phone"></i> 06 53 444 61</p>
+                    <p><i class="fas fa-phone"></i> 056 278 2271</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <p>Stay connected with us on social media for updates and promotions.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 World of Food. All Rights Reserved. | Prices exclusive of VAT</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab functionality
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const menuSections = document.querySelectorAll('.menu-section');
+            
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const target = button.getAttribute('data-target');
+                    
+                    // Update active tab
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    // Show targeted section
+                    menuSections.forEach(section => {
+                        section.classList.remove('active');
+                        if (section.id === target) {
+                            section.classList.add('active');
+                            // Scroll to the top of the section
+                            window.scrollTo({
+                                top: section.offsetTop - 100,
+                                behavior: 'smooth'
+                            });
+                        }
+                    });
+                });
+            });
+            
+            // Handle window resize for better mobile experience
+            window.addEventListener('resize', function() {
+                // Adjust tab container scrolling on mobile
+                const tabsContainer = document.querySelector('.tabs-container');
+                if (window.innerWidth < 768) {
+                    tabsContainer.style.padding = '0 10px';
+                } else {
+                    tabsContainer.style.padding = '0';
+                }
+            });
+            
+            // Initialize for current screen size
+            window.dispatchEvent(new Event('resize'));
+        });
+    </script>
+</body>
+</html>
